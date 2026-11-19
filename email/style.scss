@@ -1,0 +1,38 @@
+// Discourse 会把这些规则内联进邮件，媒体查询不保证生效，所以只写浅色。
+.gtmc-email {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  color: #1b211a;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+a { color: #2a741b; }
+
+h1, h2, h3 { color: #1b211a; }
+
+blockquote, aside.quote {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border-left: 3px solid #2a741b;
+  background: #eef0ea;
+}
+
+code, pre {
+  font-family: Menlo, Consolas, monospace;
+  background: #eef0ea;
+  border-radius: 2px;
+}
+
+hr { border: 0; border-top: 1px solid #d9ddd3; }
+
+// 通知邮件里每条帖子的作者行和分隔
+.user-avatar img { border-radius: 2px; }
+.username { color: #1b211a; font-weight: bold; }
+.post-date { color: #7a8276; }
+.previous-discussion { color: #5b6358; }
+
+// 底部说明（退订、回复方式等）
+.footer-notice, .footer {
+  color: #7a8276;
+  font-size: 12px;
+}
