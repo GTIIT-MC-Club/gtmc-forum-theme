@@ -441,3 +441,119 @@ a:focus-visible,
 .fk-d-tooltip__inner-content {
   padding: var(--space-1) var(--space-2);
 }
+
+// 经验榜（discourse-gamification 插件的 /leaderboard）。插件自带的是大圆角、圆头像、金银铜固定色；
+// 这里换成主题的方块风：圆角 --d-border-radius、区块边框、名次和分数用像素字体（它们是大数字，同在线人数一类），
+// 前三名的颜色取配色方案（第一 tertiary、第二 primary-low-mid、第三 quaternary），深浅两套都成立。
+// 选择器跟插件 common/leaderboard.scss 同一层级（.leaderboard 下一层），靠主题样式表后加载取胜。
+.leaderboard {
+  .ranking-col-names {
+    border-bottom: 1px solid var(--content-border-color);
+  }
+
+  .podium__wrapper {
+    border: 1px solid var(--content-border-color);
+    border-radius: var(--d-border-radius);
+    background: color-mix(in srgb, var(--tertiary) 8%, var(--secondary));
+  }
+
+  .winner {
+    --gtmc-winner-color: var(--tertiary);
+
+    &.-position2 {
+      --gtmc-winner-color: var(--primary-low-mid);
+    }
+
+    &.-position3 {
+      --gtmc-winner-color: var(--quaternary);
+    }
+
+    // 王冠换成主题的像素图标（gtmc-leaderboard.js 把 crown 换成 gtmc-crown），按 8 的整数倍显示
+    &__crown .d-icon {
+      width: 32px;
+      height: 32px;
+      color: var(--tertiary);
+    }
+
+    &__avatar img,
+    &.-position1 .winner__avatar img,
+    &.-position2 .winner__avatar img,
+    &.-position3 .winner__avatar img {
+      border-radius: var(--d-border-radius);
+      border-color: var(--gtmc-winner-color);
+      background-color: var(--gtmc-winner-color);
+    }
+
+    &__rank,
+    &.-position1 .winner__rank,
+    &.-position2 .winner__rank,
+    &.-position3 .winner__rank {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--d-border-radius);
+      background-color: var(--gtmc-winner-color);
+      color: var(--secondary);
+      box-shadow: inset 0 calc(-1 * var(--gtmc-block-edge-height)) 0
+        var(--gtmc-block-edge-color);
+      font-family: var(--gtmc-font-pixel);
+      font-size: var(--gtmc-pixel-font-size-large);
+      font-weight: normal;
+      -webkit-font-smoothing: none;
+    }
+
+    &__score {
+      font-family: var(--gtmc-font-pixel);
+      font-size: var(--gtmc-pixel-font-size-huge);
+      font-weight: normal;
+      -webkit-font-smoothing: none;
+    }
+  }
+
+  .user {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--content-border-color);
+    border-radius: var(--d-border-radius);
+    background-color: var(--header_background);
+
+    &__rank,
+    &__score {
+      font-family: var(--gtmc-font-pixel);
+      font-size: var(--gtmc-pixel-font-size-large);
+      font-weight: normal;
+      -webkit-font-smoothing: none;
+    }
+
+    &__rank {
+      min-width: 2ch;
+    }
+
+    &__avatar img {
+      border-radius: var(--d-border-radius);
+    }
+
+    &__name {
+      font-size: var(--font-0);
+    }
+
+    // 自己那一行：和主按钮同样的强调色底加方块下沿
+    &.-self {
+      margin-bottom: var(--space-6);
+      border-color: var(--tertiary);
+      box-shadow: inset 0 calc(-1 * var(--gtmc-block-edge-height)) 0
+        var(--gtmc-block-edge-color);
+    }
+
+    // 列表里的自己：不用整行强调色（上面已经有一条了），改成边框加荧光笔
+    &.user-highlight {
+      border-color: var(--tertiary);
+      background-color: var(--header_background);
+      color: var(--primary);
+
+      .user__name {
+        font-weight: bold;
+        background: var(--gtmc-highlighter);
+      }
+    }
+  }
+}
